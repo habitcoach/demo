@@ -1,0 +1,11 @@
+expression 'DirectQuery to AS - sm' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/day04ws", "sm"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: f67d2157-f869-4f7e-a100-91d95046f1ef
+
+	annotation PBI_IncludeFutureArtifacts = True
+

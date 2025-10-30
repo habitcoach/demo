@@ -1,0 +1,70 @@
+table Product
+	lineageTag: 9bdca945-cd7d-4349-ade2-3fe9120bd842
+	sourceLineageTag: bf0e06e0-034f-475a-bf03-e2641db7c23d
+
+	measure test = EXTERNALMEASURE("test", CURRENCY, "DirectQuery to AS - sm")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0158da5c-2f9f-4097-8a38-cdab6ead8610
+		sourceLineageTag: f1f0148d-2859-4ccc-93ff-eb32fb258e3b
+		dataCategory: Uncategorized
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 43d7524e-2a9d-4048-985f-223a14299b5f
+		sourceLineageTag: 11a68f17-c3b0-42b3-967c-d50b837953a2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: 942cbc3a-dc3f-48dc-860d-e4ed9f43cae3
+		sourceLineageTag: d4749b51-f757-41d8-88ea-a2d2c2ea5613
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column price
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: eeb282e4-035b-4db6-a210-93617b28a625
+		sourceLineageTag: fdf5ad40-de7d-4abd-93c3-d78ab5fc8156
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = User
+
+	column stock_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 374413be-685c-4a16-8acc-9b6f712ef3ce
+		sourceLineageTag: 5cf0ec42-805f-41ab-a0a7-a1227e5654d6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: stock_quantity
+
+		annotation SummarizationSetBy = User
+
+	column testcol = 'Product'[price]
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 70268345-9347-4f07-9db6-f6c6886f8410
+		summarizeBy: sum
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition Product = entity
+		mode: directQuery
+		source
+			entityName: Product
+			expressionSource: 'DirectQuery to AS - sm'
+
